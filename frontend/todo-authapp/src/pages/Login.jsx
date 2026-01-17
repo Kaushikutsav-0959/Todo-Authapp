@@ -21,7 +21,6 @@ function Login() {
     try { 
       const data = await loginUser({email, password});
       login(data.user, data.token);
-      navigate("/dashboard");
     } catch (err) { 
       setError(err.message || "Login failed");
     } finally {
@@ -44,7 +43,14 @@ function Login() {
         onChange={(e) => setEmail(e.target.value)}
         className="w-full p-2 border rounded"
         required
-      />
+        />
+        <h1>Password</h1>
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="w-full p-2 border rounded"
+        />
 
       <button
         type="submit"

@@ -26,11 +26,24 @@ export async function createTodo(text, token) {
   return data;
 }
 
-export async function updateTodo(id, updates, token) {
+export async function toggleTodo(id, token) {
+  const response = await fetch(`${API_URL}/${id}/toggle`, {
+    method: "PATCH",
+    headers: getAuthHeaders(token),
+  });
+
+  const data = await response.json();
+  return data;
+}
+
+export async function updateTodo(id, newText, token) {
   const response = await fetch(`${API_URL}/${id}`, {
     method: "PUT",
-    headers: getAuthHeaders(token),
-    body: JSON.stringify(updates),
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ text: newText }),
   });
 
   const data = await response.json();

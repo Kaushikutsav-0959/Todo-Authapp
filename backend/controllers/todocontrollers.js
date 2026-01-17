@@ -42,6 +42,27 @@ export const updateTodo = async (req, res) => {
   }
 };
 
+export const toggleTodo = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const todo = await Todo.findOne({
+      _id: id,
+      user: req.user.id,
+    });
+
+    if (!todo) {
+      return res.status(404).json({ message: "To do not found." });
+    }
+
+    todo.completed = !todo.completed;
+    const updatedTodo = await todo.save();
+
+    res.status(200).json(updatedTodo);
+  } catch (err) {
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+};
+
 export const deleteTodo = async (req, res) => {
   try {
     const { id } = req.params;

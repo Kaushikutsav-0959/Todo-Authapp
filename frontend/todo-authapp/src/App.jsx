@@ -3,19 +3,21 @@ import { useAuth } from './context/AuthContext.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Dashboard from './pages/Dashboard.jsx';
+import Navbar from './components/Navbar.jsx';
 
 function App() {
   const { token } = useAuth();
+  console.log("TOKEN IN APP:", token);
   return (
     <div>
-    <BrowserRouter>
+      <Navbar/>
       <Routes>
-        <Route path='/login' element={<Login/>}/>
+        <Route path="/" element={<Navigate to={token ? "/dashboard" : "/login"} />} />
+        <Route path='/login' element={!token ? <Login /> : <Navigate to="/dashboard" />} />
         <Route path='/register' element={<Register />} />
-        <Route path='/' element={token ? <Dashboard /> : <Navigate to={'/login'}/>} />
+        <Route path='/dashboard' element={token ? <Dashboard /> : <Navigate to="/login"/>} />
       </Routes>
-      </BrowserRouter>
-      </div>
+    </div>
   )
 }
 
